@@ -1,0 +1,52 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+.chat-container {
+    max-width: 600px;
+    margin: auto;
+}
+
+.chat-box {
+    background-color: #f1f1f1;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.user, .bot {
+    padding: 10px;
+    border-radius: 10px;
+    margin-top: 10px;
+    max-width: 300px;
+}
+
+.user {
+    background-color: #007bff;
+    color: white;
+    margin-left: auto;
+}
+
+.bot {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.hidden {
+    display: none;
+}
+
+button {
+    padding: 8px 15px;
+    margin-top: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}

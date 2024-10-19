@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Message Chatbot</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="chat-container">
+        <h2>Multi-Step Chatbot</h2>
+
+        <!-- Initial Bot Message -->
+        <div class="chat-box">
+            <div class="bot">Hello! Do you want to continue?</div>
+            <div class="user hidden" id="userResponseYes1">Yes</div>
+            <div class="user hidden" id="userResponseNo1">No</div>
+
+            <!-- Bot Replies after first user response -->
+            <div class="bot hidden" id="botResponseYes1">Great! How can I assist you today?</div>
+            <div class="bot hidden" id="botResponseNo1">Okay, maybe later!</div>
+
+            <!-- Buttons for first response -->
+            <button id="yesBtn1">Yes</button>
+            <button id="noBtn1">No</button>
+
+            <!-- Next user and bot interaction (for Yes) -->
+            <div class="user hidden" id="userResponseHelp">I need help.</div>
+            <div class="user hidden" id="userResponseInfo">Tell me more.</div>
+
+            <div class="bot hidden" id="botResponseHelp">What do you need help with?</div>
+            <div class="bot hidden" id="botResponseInfo">Sure! I can assist you with various things.</div>
+
+            <!-- Buttons for second interaction -->
+            <button class="hidden" id="helpBtn">I need help</button>
+            <button class="hidden" id="infoBtn">Tell me more</button>
+
+            <!-- More conversation steps (for help) -->
+            <div class="user hidden" id="userResponseMoreHelp">I need help with my account.</div>
+            <div class="bot hidden" id="botResponseMoreHelp">Got it! Our support team will assist you shortly.</div>
+        </div>
+    </div>
+
+    <script src="chatbot.js"></script>
+</body>
+</html>
