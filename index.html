@@ -3,44 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multi-Message Chatbot</title>
+    <title>Benefit Journal</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="chat-container">
-        <h2>Multi-Step Chatbot</h2>
-
-        <!-- Initial Bot Message -->
-        <div class="chat-box">
-            <div class="bot">Hello! Do you want to continue?</div>
-            <div class="user hidden" id="userResponseYes1">Yes</div>
-            <div class="user hidden" id="userResponseNo1">No</div>
-
-            <!-- Bot Replies after first user response -->
-            <div class="bot hidden" id="botResponseYes1">Great! How can I assist you today?</div>
-            <div class="bot hidden" id="botResponseNo1">Okay, maybe later!</div>
-
-            <!-- Buttons for first response -->
-            <button id="yesBtn1">Yes</button>
-            <button id="noBtn1">No</button>
-
-            <!-- Next user and bot interaction (for Yes) -->
-            <div class="user hidden" id="userResponseHelp">I need help.</div>
-            <div class="user hidden" id="userResponseInfo">Tell me more.</div>
-
-            <div class="bot hidden" id="botResponseHelp">What do you need help with?</div>
-            <div class="bot hidden" id="botResponseInfo">Sure! I can assist you with various things.</div>
-
-            <!-- Buttons for second interaction -->
-            <button class="hidden" id="helpBtn">I need help</button>
-            <button class="hidden" id="infoBtn">Tell me more</button>
-
-            <!-- More conversation steps (for help) -->
-            <div class="user hidden" id="userResponseMoreHelp">I need help with my account.</div>
-            <div class="bot hidden" id="botResponseMoreHelp">Got it! Our support team will assist you shortly.</div>
+    <a href="#" style="display: none" id="rtRef"></a>
+    <input id="hdnApprovalStatus" type="hidden" />
+    <main class="min-h-screen">
+        <div class="max-w-4xl mx-auto bg-white text-center text-gray-600">
+            <div class="p-4">
+                <p class="font-serif text-md sm:text-lg font-bold mt-2">
+                    <span class="text-red-600">Enrollment closes soon!</span>
+                    <span style="display: none;" id="currentDate"></span>
+                </p>
+                <h2 class="font-bold text-xl sm:text-3xl mt-1">
+                    $2,500 Health Allowance For Seniors Covers Groceries, Medicine and Other Expenses
+                </h2>
+            </div>
+            <div class="w-full md:col-span-1 text-center block">
+                <div class="text-sm flex items-center justify-center">
+                    <span class="relative flex h-4 w-4 inline-flex mr-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-green-500"></span>
+                        <span class="relative inline-flex rounded-full h-4 w-4 bg-green-500"></span>
+                    </span>
+                    Emily is Online.
+                </div>
+            </div>
         </div>
-    </div>
-
-    <script src="chatbot.js"></script>
+        <div class="max-w-md mx-auto bg-white">
+            <div class="p-4">
+                <div class="space-y-4">
+                    <div class="chat-container pb-2">
+                        <!-- Agent message -->
+                        <div id="agentBlock1" class="flex items-end w-5/6">
+                            <div class="flex-shrink-0">
+                                <img class="w-8 h-8 rounded-full" src="assets/img/agent.jpg" alt="Sender Avatar" />
+                            </div>
+                            <div class="ml-3 agent-chat">
+                                <div id="initTyping" class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 inline-block">
+                                    <div class="typing-animation">
+                                        <div class="typing-dot"></div>
+                                        <div class="typing-dot"></div>
+                                        <div class="typing-dot"></div>
+                                    </div>
+                                </div>
+                                <div id="msg1" class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden">
+                                    <p class="text-md text-gray-800">Hi 👋</p>
+                                </div>
+                                <div id="msg2" class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden">
+                                    <p class="text-md text-gray-800">I'm Emily from Benefit Journal</p>
+                                </div>
+                                <div id="msg3" class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden">
+                                    <p class="text-md text-gray-800">Want to find out if you qualify for a $2,500 Health Allowance? Tap Yes! 😊</p>
+                                </div>
+                                <div id="msg4" class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden">
+                                    <div class="">
+                                        <button class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-12" type="button" data-form-step="1" data-form-value="Yes">Yes</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- User message -->
+                        <div id="userBlock1" class="flex items-start justify-end pt-4 hidden">
+                            <div class="mr-3 receiver-chat">
+                                <div id="msg5" class="bg-blue-500 text-white p-3 rounded-lg shadow-xs mt-2 inline-block">
+                                    <p class="text-md">Yes</p>
+                                </div>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <img class="w-8 h-8 rounded-full" src="chat-voice/assets/img/profile.png" alt="Receiver Avatar" />
+                            </div>
+                        </div>
+                        <!-- More chat messages go here... -->
+                        <!-- Disconnect message -->
+                        <div id="disconnected" class="pt-2 hidden">
+                            <div class="relative flex py-5 items-center">
+                                <div class="flex-grow border-t border-gray-200"></div>
+                                <span class="flex-shrink mx-4 text-gray-300 text-xs">Chat Closed</span>
+                                <div class="flex-grow border-t border-gray-200"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="scripts.js"></script>
 </body>
 </html>
