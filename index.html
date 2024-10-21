@@ -1,93 +1,511 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Benefit Journal</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <a href="#" style="display: none" id="rtRef"></a>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <meta
+      name="description"
+      content="Seniors Can Qualify For Thousands In Extra Benefits"
+    />
+    <meta name="keywords" content="Medicare" />
+    <link href="assets/css/style.css" rel="stylesheet" media="all" />
+    <link href="styles.css" rel="stylesheet" media="all" />
+
+    <script>
+      window.onload = function () {
+        // Get the URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+
+        // Define the alternative phone number
+        const alternativePhoneNumber = "+1 (855) 784-2245";
+
+        if (!urlParams.has("sub6")) {
+            console.log("sub6 not found");
+          // Display the FAKE phone number
+          document.getElementById("phone-number").innerHTML = alternativePhoneNumber;
+          document.getElementById("phone-number").href = "tel:" + alternativePhoneNumber.replace(/[^0-9]/g, "");
+        } else {
+            console.log("sub6 found");
+          // Dynamically load the Retreaver script
+          var script = document.createElement("script");
+          script.type = "text/javascript";
+          script.async = true;
+          script.defer = true;
+          script.src = document.location.protocol + "//dist.routingapi.com/jsapi/v1/retreaver.min.js";
+          script.onload = function () {
+            Retreaver.configure({
+              host: "api.routingapi.com",
+              prefix: document.location.protocol === "https:" ? "https" : "http",
+            });
+
+            var campaign = new Retreaver.Campaign({campaign_key: '051ef68139cc9234fb1c8470e65fe14e'});
+            
+            campaign.request_number(function (number) {
+            var link = '<a href="tel:' + number.get('number') + '">' + number.get('formatted_number') + '</a>';
+            document.getElementById('phone-number').innerHTML = link;
+            window.retreaverNumber = number;
+          });
+
+          };
+          document.getElementsByTagName("head")[0].appendChild(script);
+        }
+        setZip();
+      };
+    </script>
+
+    <!-- <script type="text/javascript">
+      (function () {
+        var a = document.createElement("script");
+        a.type = "text/javascript";
+        a.async = !0;
+        a.defer = !0;
+        a.src =
+          document.location.protocol +
+          "//dist.routingapi.com/jsapi/v1/retreaver.min.js";
+        a.onload = a.onreadystatechange = function () {
+          Retreaver.configure({
+            host: "api.routingapi.com",
+            prefix: "https:" == document.location.protocol ? "https" : "http",
+          });
+          new Retreaver.Campaign({
+            campaign_key: "051ef68139cc9234fb1c8470e65fe14e",
+          }).auto_replace_numbers();
+        };
+        (
+          document.getElementsByTagName("head")[0] ||
+          document.getElementsByTagName("body")[0]
+        ).appendChild(a);
+      })();
+    </script> -->
+
+    <script type="text/javascript">
+      (function () {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has("rtkcid")) return;
+
+        var originalOpen = XMLHttpRequest.prototype.open;
+
+        XMLHttpRequest.prototype.open = function (
+          method,
+          url,
+          async,
+          user,
+          password
+        ) {
+          if (
+            method === "GET" &&
+            url.includes("view") &&
+            url.includes("clickid")
+          ) {
+            const clickid = url.split("clickid=")[1];
+            urlParams.set("rtkcid", clickid);
+            location.search = urlParams.toString();
+          } else {
+            originalOpen.apply(this, arguments);
+          }
+        };
+      })();
+    </script>
+
+    <script
+      type="text/javascript"
+      src="https://dx8jy.ttrk.io/track.js?rtkcmpid=67073394d6bccfb31ff5334d"
+    ></script>
+  </head>
+  <body>
+    <a href="" style="display: none" id="rtRef"></a>
     <input id="hdnApprovalStatus" type="hidden" />
     <main class="min-h-screen">
-        <div class="max-w-4xl mx-auto bg-white text-center text-gray-600">
-            <div class="p-4">
-                <p class="font-serif text-md sm:text-lg font-bold mt-2">
-                    <span class="text-red-600">Enrollment closes soon!</span>
-                    <span style="display: none;" id="currentDate"></span>
-                </p>
-                <h2 class="font-bold text-xl sm:text-3xl mt-1">
-                    $2,500 Health Allowance For Seniors Covers Groceries, Medicine and Other Expenses
-                </h2>
-            </div>
-            <div class="w-full md:col-span-1 text-center block">
-                <div class="text-sm flex items-center justify-center">
-                    <span class="relative flex h-4 w-4 inline-flex mr-2">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-green-500"></span>
-                        <span class="relative inline-flex rounded-full h-4 w-4 bg-green-500"></span>
-                    </span>
-                    Emily is Online.
-                </div>
-            </div>
+      <div class="max-w-4xl mx-auto bg-white text-center text-gray-600">
+        <div class="p-4">
+          <p class="font-serif text-md sm:text-lg font-bold mt-2">
+            <span class="text-red-600">Enrollment closes soon!</span>
+            <span style="display: none" id="currentDate"></span>
+          </p>
+          <h2 class="font-bold text-xl sm:text-3xl mt-1">
+            $2,500 Health Allowance For Seniors Covers Groceries, Medicine and
+            Other Expenses
+          </h2>
         </div>
-        <div class="max-w-md mx-auto bg-white">
-            <div class="p-4">
-                <div class="space-y-4">
-                    <div class="chat-container pb-2">
-                        <!-- Agent message -->
-                        <div id="agentBlock1" class="flex items-end w-5/6">
-                            <div class="flex-shrink-0">
-                                <img class="w-8 h-8 rounded-full" src="assets/img/agent.jpg" alt="Sender Avatar" />
-                            </div>
-                            <div class="ml-3 agent-chat">
-                                <div id="initTyping" class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 inline-block">
-                                    <div class="typing-animation">
-                                        <div class="typing-dot"></div>
-                                        <div class="typing-dot"></div>
-                                        <div class="typing-dot"></div>
-                                    </div>
-                                </div>
-                                <div id="msg1" class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden">
-                                    <p class="text-md text-gray-800">Hi 👋</p>
-                                </div>
-                                <div id="msg2" class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden">
-                                    <p class="text-md text-gray-800">I'm Emily from Benefit Journal</p>
-                                </div>
-                                <div id="msg3" class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden">
-                                    <p class="text-md text-gray-800">Want to find out if you qualify for a $2,500 Health Allowance? Tap Yes! 😊</p>
-                                </div>
-                                <div id="msg4" class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden">
-                                    <div class="">
-                                        <button class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-12" type="button" data-form-step="1" data-form-value="Yes">Yes</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- User message -->
-                        <div id="userBlock1" class="flex items-start justify-end pt-4 hidden">
-                            <div class="mr-3 receiver-chat">
-                                <div id="msg5" class="bg-blue-500 text-white p-3 rounded-lg shadow-xs mt-2 inline-block">
-                                    <p class="text-md">Yes</p>
-                                </div>
-                            </div>
-                            <div class="flex-shrink-0">
-                                <img class="w-8 h-8 rounded-full" src="chat-voice/assets/img/profile.png" alt="Receiver Avatar" />
-                            </div>
-                        </div>
-                        <!-- More chat messages go here... -->
-                        <!-- Disconnect message -->
-                        <div id="disconnected" class="pt-2 hidden">
-                            <div class="relative flex py-5 items-center">
-                                <div class="flex-grow border-t border-gray-200"></div>
-                                <span class="flex-shrink mx-4 text-gray-300 text-xs">Chat Closed</span>
-                                <div class="flex-grow border-t border-gray-200"></div>
-                            </div>
-                        </div>
+        <div class="w-full md:col-span-1 text-center block">
+          <div class="text-sm flex items-center justify-center">
+            <span class="relative flex h-4 w-4 inline-flex mr-2">
+              <span
+                class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-green-500"
+              ></span>
+              <span
+                class="relative inline-flex rounded-full h-4 w-4 bg-green-500"
+              ></span>
+            </span>
+            Emily is Online.
+          </div>
+        </div>
+      </div>
+      <div class="max-w-md mx-auto bg-white">
+        <div class="p-4">
+          <div class="space-y-4">
+            <div class="chat-container pb-2">
+              <!-- Agent message -->
+              <div id="agentBlock1" class="flex items-end w-5/6">
+                <div class="flex-shrink-0">
+                  <img
+                    class="w-8 h-8 rounded-full"
+                    src="assets/img/agent.jpg"
+                    alt="Sender Avatar"
+                  />
+                </div>
+                <div class="ml-3 agent-chat">
+                  <div
+                    id="initTyping"
+                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 inline-block"
+                  >
+                    <div class="typing-animation">
+                      <div class="typing-dot"></div>
+                      <div class="typing-dot"></div>
+                      <div class="typing-dot"></div>
                     </div>
+                  </div>
+                  <div
+                    id="msg1"
+                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
+                  >
+                    <p class="text-md text-gray-800">Hi 👋</p>
+                  </div>
+                  <div
+                    id="msg2"
+                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
+                  >
+                    <p class="text-md text-gray-800">
+                      I'm Emily from Benefit Journal
+                    </p>
+                  </div>
+                  <div
+                    id="msg3"
+                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
+                  >
+                    <p class="text-md text-gray-800">
+                      Want to find out if you qualify for a $2,500 Health
+                      Allowance? Tap Yes! 😊
+                    </p>
+                  </div>
+                  <div
+                    id="msg4"
+                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
+                  >
+                    <div class="">
+                      <button
+                        class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-12"
+                        type="button"
+                        data-form-step="1"
+                        data-form-value="Yes"
+                      >
+                        Yes
+                      </button>
+                    </div>
+                  </div>
                 </div>
+              </div>
+              <!-- User message -->
+              <div
+                id="userBlock1"
+                class="flex items-start justify-end pt-4 hidden"
+              >
+                <div class="mr-3 receiver-chat">
+                  <div
+                    id="msg5"
+                    class="bg-blue-500 text-white p-3 rounded-lg shadow-xs mt-2 inline-block"
+                  >
+                    <p class="text-md">Yes</p>
+                  </div>
+                </div>
+                <div class="flex-shrink-0">
+                  <img
+                    class="w-8 h-8 rounded-full"
+                    src="assets/img/profile.png"
+                    alt="Receiver Avatar"
+                  />
+                </div>
+              </div>
+              <!-- Agent message -->
+              <div id="agentBlock2" class="flex items-end w-5/6 hidden pt-4">
+                <div class="flex-shrink-0">
+                  <img
+                    class="w-8 h-8 rounded-full"
+                    src="assets/img/agent.jpg"
+                    alt="Sender Avatar"
+                  />
+                </div>
+                <div class="ml-3 agent-chat">
+                  <div
+                    id="msg6"
+                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
+                  >
+                    <p class="text-md text-gray-800">
+                      Okay, let me ask you two quick questions.
+                    </p>
+                  </div>
+                  <div
+                    id="msg7"
+                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
+                  >
+                    <p class="text-md text-gray-800">What is your age?</p>
+                  </div>
+                  <div
+                    id="msg8"
+                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
+                  >
+                    <div class="grid grid-rows-1 grid-cols-1 gap-y-3">
+                      <button
+                        class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-8"
+                        type="button"
+                        data-form-step="2"
+                        data-form-value="Yes"
+                      >
+                        Yes
+                      </button>
+                      <button
+                        class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-8"
+                        type="button"
+                        data-form-step="2"
+                        data-form-value="No"
+                      >
+                        No
+                      </button>
+                    </div>
+                  </div>
+                  <div
+                    id="msg8a"
+                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
+                  >
+                    <div class="grid grid-rows-1 grid-cols-1 gap-y-3">
+                      <button
+                        class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-8"
+                        type="button"
+                        data-form-step="2"
+                        data-form-value="65 - 74"
+                      >
+                        Under 65
+                      </button>
+                      <button
+                        class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-8"
+                        type="button"
+                        data-form-step="2"
+                        data-form-value="74 and Older"
+                      >
+                        Over 65
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- User message -->
+              <div id="userBlock2" class="flex items-start justify-end hidden">
+                <div class="mr-3 receiver-chat">
+                  <div
+                    class="bg-blue-500 text-white p-3 rounded-lg shadow-xs mt-2 inline-block"
+                  >
+                    <p id="msg9yes" class="text-md hidden">Yes</p>
+                    <p id="msg9no" class="text-md hidden">No</p>
+                    <p id="msg9-65to74" class="text-md hidden">Under 65</p>
+                    <p id="msg9-74andOlder" class="text-md hidden">Over 65</p>
+                  </div>
+                </div>
+                <div class="flex-shrink-0">
+                  <img
+                    class="w-8 h-8 rounded-full"
+                    src="assets/img/profile.png"
+                    alt="Receiver Avatar"
+                  />
+                </div>
+              </div>
+              <!-- Agent message -->
+              <div id="agentBlock3" class="flex items-end w-5/6 hidden pt-4">
+                <div class="flex-shrink-0">
+                  <img
+                    class="w-8 h-8 rounded-full"
+                    src="assets/img/agent.jpg"
+                    alt="Sender Avatar"
+                  />
+                </div>
+                <div class="ml-3 agent-chat">
+                  <div
+                    id="msg10"
+                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
+                  >
+                    <p class="text-md text-gray-800">
+                      Are you on Medicare Part A and Part B?
+                    </p>
+                  </div>
+                  <div
+                    id="msg11"
+                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
+                  >
+                    <div class="grid grid-rows-2 grid-cols-1 gap-y-3">
+                      <button
+                        class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-8 funnel-complete-btn"
+                        type="button"
+                        data-form-step="3"
+                        data-form-value="Yes"
+                      >
+                        Yes
+                      </button>
+                      <button
+                        class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-8 funnel-complete-btn"
+                        type="button"
+                        data-form-step="3"
+                        data-form-value="No"
+                      >
+                        No
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- User message -->
+              <div id="userBlock3" class="flex items-start justify-end hidden">
+                <div class="mr-3 receiver-chat">
+                  <div
+                    class="bg-blue-500 text-white p-3 rounded-lg shadow-xs mt-2 inline-block"
+                  >
+                    <p id="msg12Yes" class="text-md hidden">Yes</p>
+                    <p id="msg12No" class="text-md hidden">No</p>
+                    <p id="msg12yes" class="text-md hidden">Yes</p>
+                    <p id="msg12medicare" class="text-md hidden">Medicare</p>
+                  </div>
+                </div>
+                <div class="flex-shrink-0">
+                  <img
+                    class="w-8 h-8 rounded-full"
+                    src="assets/img/profile.png"
+                    alt="Receiver Avatar"
+                  />
+                </div>
+              </div>
+              <!-- Agent message -->
+              <div id="agentBlock4" class="flex items-end w-5/6 hidden pt-4">
+                <div class="flex-shrink-0">
+                  <img
+                    class="w-8 h-8 rounded-full"
+                    src="assets/img/agent.jpg"
+                    alt="Sender Avatar"
+                  />
+                </div>
+                <div class="ml-3 agent-chat">
+                  <div
+                    id="msg13"
+                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
+                  >
+                    <p class="text-md text-gray-800">🎉 Congratulations! 🎁</p>
+                  </div>
+                  <div
+                    id="msg14"
+                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
+                  >
+                    <p id="msg14approved" class="text-md text-gray-800 hidden">
+                      You're pre-qualified for a $2,500 Health Allowance
+                    </p>
+                  </div>
+                  <div
+                    id="msg15"
+                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
+                  >
+                    <p class="text-md text-gray-800">
+                      Tap the number button below to call now to get your $2,500
+                      Health Allowance! It only takes 2 minutes. Make sure to
+                      mention to the agent that you're calling about the Health
+                      Allowance Benefit
+                    </p>
+                  </div>
+                  <div
+                    id="msg17"
+                    class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
+                  >
+                    <p class="text-md text-gray-800 py-2">
+                      <a
+                        id="phone-number"
+                        href="tel:+18889951805"
+                        class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-8 hidden ttc-button"
+                      >
+                        +1 (888) 9951805
+                      </a>
+                    </p>
+                  </div>
+                </div>
+                <div
+                  id="msg18"
+                  class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
+                >
+                  <p class="text-md text-gray-800">
+                    Sorry, it seems like you don't qualify for this offer
+                  </p>
+                </div>
+              </div>
             </div>
+            <!-- Disconnect message -->
+            <div id="disconnected" class="pt-2 hidden">
+              <div class="relative flex py-5 items-center">
+                <div class="flex-grow border-t border-gray-200"></div>
+                <span class="flex-shrink mx-4 text-gray-300 text-xs"
+                  >Chat Closed</span
+                >
+                <div class="flex-grow border-t border-gray-200"></div>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </main>
-    <script src="scripts.js"></script>
-</body>
+    <div id="tcpa" class="pt-2 hidden">
+      <div
+        class="mx-auto max-w-7xl overflow-hidden px-6 lg:px-8 text-sm sm:text-md leading-5 sm:leading-6 text-gray-500"
+      >
+        <div
+          class="tcpa-container text-xs text-center leading-5 text-gray-500"
+        ></div>
+      </div>
+    </div>
+    <footer
+      class="footer mt-12 footer-center p-4 mt-12 mb-2 text-center max-w-6xl mx-auto text-xs"
+    >
+      <div class="mb-4">
+        <p>
+          This page is owned and promoted by Hummbabe Media. Hummbabe Media is
+          an affiliate advertiser promoting opportunities for consumers to get
+          access to Medicare and health Insurance. THIS IS AN ADVERTORIAL AND
+          NOT AN ACTUAL NEWS ARTICLE, BLOG, OR CONSUMER PROTECTION UPDATE. Our
+          disclaimer is that this site does receive compensation for product
+          reviews and referrals or purchases made through our links. The story
+          depicted here is for demonstration purposes only and everyone's
+          results may vary. We hope you find our online resource informative and
+          helpful. This website and the company that owns it is not responsible
+          for any typographical or photographic errors. If you do not agree to
+          our terms and policies, then please leave this site immediately. All
+          trademarks, logos, and service marks (collectively the "Trademarks")
+          displayed are registered and/or unregistered Trademarks of their
+          respective owners. This website is not affiliated with the medicare
+          program or any other government entity. The information provided on
+          this website is for informational purposes only. It is not intended to
+          be, nor does it constitute any kind of financial advice. Please seek
+          advice from a qualified professional prior to making any financial
+          decisions based on the information provided. PLEASE BE AWARE THAT THIS
+          IS AN ADVERTISEMENT AND NOT AN ACTUAL NEWS ARTICLE, BLOG, OR CONSUMER
+          PROTECTION UPDATE.
+        </p>
+      </div>
+      <div class="grid grid-flow-col gap-3 md:w-1/3 mx-auto my-8">
+        <a class="link link-hover" href="/"> Terms & Conditions </a>
+        <p class="text-blue-500">|</p>
+        <a class="link link-hover" href="/"> Privacy Policy </a>
+        <p class="text-blue-500">|</p>
+        <a class="link link-hover" href="/"> CCPA </a>
+      </div>
+      <div class="mt-8">
+        <p>Copyright © 2024 - All right reserved Benefit Journal</p>
+      </div>
+    </footer>
+    <script src="jquery.js"></script>
+    <script src="./script.js"></script>
+  </body>
 </html>
