@@ -14,71 +14,49 @@
     <link href="styles.css" rel="stylesheet" media="all" />
 
     <script>
-      window.onload = function () {
-        // Get the URL parameters
-        const urlParams = new URLSearchParams(window.location.search);
+        window.onload = function () {
+          // Get the current document.referrer
+          const currentReferrer = document.referrer;
 
-        // Define the alternative phone number
-        const alternativePhoneNumber = "+1 (855) 784-2245";
+          // Try to retrieve existing referrer array from localStorage
+          let referrers = JSON.parse(localStorage.getItem("referrers") || "[]");
 
-        if (!urlParams.has("sub6")) {
-            console.log("sub6 not found");
-          // Display the FAKE phone number
-          document.getElementById("phone-number").innerHTML = alternativePhoneNumber;
-          document.getElementById("phone-number").href = "tel:" + alternativePhoneNumber.replace(/[^0-9]/g, "");
-        } else {
-            console.log("sub6 found");
-          // Dynamically load the Retreaver script
-          var script = document.createElement("script");
-          script.type = "text/javascript";
-          script.async = true;
-          script.defer = true;
-          script.src = document.location.protocol + "//dist.routingapi.com/jsapi/v1/retreaver.min.js";
-          script.onload = function () {
-            Retreaver.configure({
-              host: "api.routingapi.com",
-              prefix: document.location.protocol === "https:" ? "https" : "http",
-            });
+          // If there's a referrer and it's not already in the array, push it
+          if (currentReferrer && !referrers.includes(currentReferrer)) {
+            referrers.push(currentReferrer);
+            localStorage.setItem("referrers", JSON.stringify(referrers));
+          }
 
-            var campaign = new Retreaver.Campaign({campaign_key: '051ef68139cc9234fb1c8470e65fe14e'});
-            
-            campaign.request_number(function (number) {
-            var link = '<a href="tel:' + number.get('number') + '">' + number.get('formatted_number') + '</a>';
-            document.getElementById('phone-number').innerHTML = link;
-            window.retreaverNumber = number;
-          });
+          // Always treat the first one as the original referrer
+          const originalReferrer = referrers[0] || "unknown";
+          console.log("Original referrer:", originalReferrer);
 
-          };
-          document.getElementsByTagName("head")[0].appendChild(script);
-        }
-        setZip();
-      };
-    </script>
+          const url = new URL(window.location.href);
+          const urlParams = url.searchParams;
 
-    <!-- <script type="text/javascript">
-      (function () {
-        var a = document.createElement("script");
-        a.type = "text/javascript";
-        a.async = !0;
-        a.defer = !0;
-        a.src =
-          document.location.protocol +
-          "//dist.routingapi.com/jsapi/v1/retreaver.min.js";
-        a.onload = a.onreadystatechange = function () {
-          Retreaver.configure({
-            host: "api.routingapi.com",
-            prefix: "https:" == document.location.protocol ? "https" : "http",
-          });
-          new Retreaver.Campaign({
-            campaign_key: "051ef68139cc9234fb1c8470e65fe14e",
-          }).auto_replace_numbers();
+          const alternativePhoneNumber = "+1 (855) 784-2245";
+
+
+
+
+          const sub6 = urlParams.get("sub6") || "";
+      const sub6Exists = sub6.trim().length > 0;
+
+          const hasKey = (urlParams.get("key") || "").toUpperCase() === "X184GA";
+
+          if () {
+            console.log("Using alternative number");
+            console.log("Referrer:", originalReferrer);
+            const phoneElement = document.getElementById("phone-number");
+            if (phoneElement) {
+              phoneElement.innerHTML = alternativePhoneNumber;
+              phoneElement.href = "tel:" + alternativePhoneNumber.replace(/[^0-9]/g, "");
+            }
+          }
+
+          setZip();
         };
-        (
-          document.getElementsByTagName("head")[0] ||
-          document.getElementsByTagName("body")[0]
-        ).appendChild(a);
-      })();
-    </script> -->
+    </script>
 
     <script type="text/javascript">
       (function () {
@@ -111,7 +89,7 @@
 
     <script
       type="text/javascript"
-      src="https://dx8jy.ttrk.io/track.js?rtkcmpid=67073394d6bccfb31ff5334d"
+      src="https://trk.healthyfoodbenefit.com/track.js?rtkcmpid=686521af0ee01d9295078a90"
     ></script>
   </head>
   <body>
@@ -121,13 +99,22 @@
       <div class="max-w-4xl mx-auto bg-white text-center text-gray-600">
         <div class="p-4">
           <p class="font-serif text-md sm:text-lg font-bold mt-2">
-            <span class="text-red-600">Enrollment closes soon!</span>
-            <span style="display: none" id="currentDate"></span>
+            <span class="text-red-600">Warning:</span> Enrollment closes TODAY
+            at Midnight!
           </p>
+
           <h2 class="font-bold text-xl sm:text-3xl mt-1">
-            $2,500 Health Allowance For Seniors Covers Groceries, Medicine and
-            Other Expenses
+            <u>Ending Soon</u>: 2025 Medicare Benefit for Groceries,
+            Prescriptions, and Other Health Expenses
           </h2>
+        </div>
+        <div class="mb-4">
+          <p>Benefits may be usable at retailers like:</p>
+          <img
+            src="assets/img/hero.png"
+            alt="retailers"
+            class="w-100 mx-auto px-4"
+          />
         </div>
         <div class="w-full md:col-span-1 text-center block">
           <div class="text-sm flex items-center justify-center">
@@ -186,8 +173,8 @@
                     class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
                   >
                     <p class="text-md text-gray-800">
-                      Want to find out if you qualify for a $2,500 Health
-                      Allowance? Tap Yes! 😊
+                      Want to find out if you qualify for a Health Allowance
+                      Card? Tap Yes! 😊
                     </p>
                   </div>
                   <div
@@ -284,17 +271,36 @@
                         class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-8"
                         type="button"
                         data-form-step="2"
-                        data-form-value="65 - 74"
+                        data-form-value="below 65"
                       >
                         Under 65
                       </button>
+
                       <button
                         class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-8"
                         type="button"
                         data-form-step="2"
-                        data-form-value="74 and Older"
+                        data-form-value="65 - 70"
                       >
-                        Over 65
+                        65 - 70
+                      </button>
+
+                      <button
+                        class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-8"
+                        type="button"
+                        data-form-step="2"
+                        data-form-value="71 - 75"
+                      >
+                        71 - 75
+                      </button>
+
+                      <button
+                        class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-8"
+                        type="button"
+                        data-form-step="2"
+                        data-form-value="76 and older"
+                      >
+                        Over 75
                       </button>
                     </div>
                   </div>
@@ -308,8 +314,10 @@
                   >
                     <p id="msg9yes" class="text-md hidden">Yes</p>
                     <p id="msg9no" class="text-md hidden">No</p>
-                    <p id="msg9-65to74" class="text-md hidden">Under 65</p>
-                    <p id="msg9-74andOlder" class="text-md hidden">Over 65</p>
+                    <p id="msg9-64andUnder" class="text-md hidden">Under 65</p>
+                    <p id="msg9-65to70" class="text-md hidden">65 - 70</p>
+                    <p id="msg9-71and75" class="text-md hidden">71 - 75</p>
+                    <p id="msg9-76andolder" class="text-md hidden">Over 75</p>
                   </div>
                 </div>
                 <div class="flex-shrink-0">
@@ -404,7 +412,7 @@
                     class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
                   >
                     <p id="msg14approved" class="text-md text-gray-800 hidden">
-                      You're pre-qualified for a $2,500 Health Allowance
+                      You're qualified for a Health Allowance Card!
                     </p>
                   </div>
                   <div
@@ -412,25 +420,45 @@
                     class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
                   >
                     <p class="text-md text-gray-800">
-                      Tap the number button below to call now to get your $2,500
-                      Health Allowance! It only takes 2 minutes. Make sure to
+                      Tap the number button below to call now to get your Health
+                      Allowance Card! It only takes 2 minutes. Make sure to
                       mention to the agent that you're calling about the Health
                       Allowance Benefit
                     </p>
                   </div>
+
                   <div
                     id="msg17"
                     class="bg-gray-200 p-3 rounded-lg shadow-xs mt-2 w-fit hidden"
+                    style="width: 100%"
                   >
-                    <p class="text-md text-gray-800 py-2">
-                      <a
-                        id="phone-number"
-                        href="tel:+18889951805"
-                        class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-8 hidden ttc-button"
-                      >
-                        +1 (888) 9951805
-                      </a>
-                    </p>
+                    <div
+                      style="
+                        width: 100%;
+                        display: grid;
+                        justify-content: center;
+                        align-items: center;
+                        text-align: center;
+                      "
+                    >
+                      <p class="text-md text-gray-800 py-2">
+                        <a
+                          id="phone-number"
+                          href="tel:+13213980346"
+                          class="chat-button text-white font-bold bg-blue-500 rounded-full py-3 px-8 hidden ttc-button"
+                        >
+                          +1 (844) 7840433
+                        </a>
+                      </p>
+                      <p style="padding-top: 10px">
+                        Your call is reserved for
+                        <strong style="color: red"
+                          ><span id="min">2</span>:<span id="sec"
+                            >59</span
+                          ></strong
+                        >
+                      </p>
+                    </div>
                   </div>
                 </div>
                 <div
@@ -469,37 +497,35 @@
     <footer
       class="footer mt-12 footer-center p-4 mt-12 mb-2 text-center max-w-6xl mx-auto text-xs"
     >
-      <div class="mb-4">
+      <div class="py-6 max-auto px-4 text-center">
         <p>
-          This page is owned and promoted by Hummbabe Media. Hummbabe Media is
-          an affiliate advertiser promoting opportunities for consumers to get
-          access to Medicare and health Insurance. THIS IS AN ADVERTORIAL AND
-          NOT AN ACTUAL NEWS ARTICLE, BLOG, OR CONSUMER PROTECTION UPDATE. Our
-          disclaimer is that this site does receive compensation for product
-          reviews and referrals or purchases made through our links. The story
-          depicted here is for demonstration purposes only and everyone's
-          results may vary. We hope you find our online resource informative and
-          helpful. This website and the company that owns it is not responsible
-          for any typographical or photographic errors. If you do not agree to
-          our terms and policies, then please leave this site immediately. All
-          trademarks, logos, and service marks (collectively the "Trademarks")
-          displayed are registered and/or unregistered Trademarks of their
-          respective owners. This website is not affiliated with the medicare
-          program or any other government entity. The information provided on
-          this website is for informational purposes only. It is not intended to
-          be, nor does it constitute any kind of financial advice. Please seek
-          advice from a qualified professional prior to making any financial
-          decisions based on the information provided. PLEASE BE AWARE THAT THIS
-          IS AN ADVERTISEMENT AND NOT AN ACTUAL NEWS ARTICLE, BLOG, OR CONSUMER
-          PROTECTION UPDATE.
+          The offers mentioned or displayed on our site come from third-party
+          advertisers who compensate us. We are a marketing company, and this
+          website is part of our marketing activities for third-party
+          businesses. This compensation may influence how products are presented
+          on our website, including their placement and order. Additionally, it
+          may affect the topics, posts, and content featured on our site. We do
+          not cover all services or products available in the market. The
+          editorial opinions shared here are solely our own and are not
+          influenced, approved, or provided by advertisers. Other than as
+          disclosed, we are not affiliated with any third-party advertisers.
+          Therefore, we do not endorse or recommend any specific product or
+          service featured on this website. If you are redirected to a
+          third-party site, please review their terms, conditions, and privacy
+          policies, as they may differ significantly from ours.
         </p>
       </div>
+
       <div class="grid grid-flow-col gap-3 md:w-1/3 mx-auto my-8">
-        <a class="link link-hover" href="/"> Terms & Conditions </a>
+        <a id="termsLink" class="link link-hover" href="/">
+          Terms & Conditions
+        </a>
         <p class="text-blue-500">|</p>
-        <a class="link link-hover" href="/"> Privacy Policy </a>
-        <p class="text-blue-500">|</p>
-        <a class="link link-hover" href="/"> CCPA </a>
+        <a id="privacyLink" class="link link-hover" href="/">
+          Privacy Policy
+        </a>
+        <!-- <p class="text-blue-500">|</p>
+        <a class="link link-hover" href="/"> CCPA </a> -->
       </div>
       <div class="mt-8">
         <p>Copyright © 2024 - All right reserved Benefit Journal</p>
@@ -507,5 +533,65 @@
     </footer>
     <script src="jquery.js"></script>
     <script src="./script.js"></script>
+
+    <script>
+      const loadRingba = () => {
+        var script = document.createElement("script");
+        script.src = "//b-js.ringba.com/CA96589cff1d5d4fa48f459da7dbd3a728";
+        let timeoutId = setTimeout(addRingbaTags, 1000);
+        script.onload = function () {
+          clearTimeout(timeoutId);
+          addRingbaTags();
+        };
+        document.head.appendChild(script);
+      };
+
+      function addRingbaTags() {
+        let qualifiedValue =
+          new URL(window.location.href).searchParams.get("qualified") ||
+          "unknown";
+
+        (window._rgba_tags = window._rgba_tags || []).push({
+          type: "RT",
+          track_attempted: "yes",
+          qualified: qualifiedValue,
+        });
+        var intervalId = setInterval(() => {
+          if (window.rtkClickID !== undefined) {
+            (window._rgba_tags = window._rgba_tags || []).push({
+              type: "RT",
+              clickid: window.rtkClickID,
+              qualified: qualifiedValue,
+            });
+            clearInterval(intervalId);
+          }
+        }, 500);
+      }
+    </script>
+
+    <script>
+      function countDown() {
+        let minutes = 2;
+        let seconds = 59;
+        const minuteDisplay = document.getElementById("min");
+        const secondDisplay = document.getElementById("sec");
+        function updateCountdown() {
+          minuteDisplay.textContent = minutes.toString().padStart(2, "0");
+          secondDisplay.textContent = seconds.toString().padStart(2, "0");
+          if (minutes === 0 && seconds === 0) {
+            clearInterval(timer);
+            return;
+          }
+          if (seconds > 0) {
+            seconds--;
+          } else if (minutes > 0) {
+            minutes--;
+            seconds = 59;
+          }
+        }
+
+        const timer = setInterval(updateCountdown, 1000);
+      }
+    </script>
   </body>
 </html>
